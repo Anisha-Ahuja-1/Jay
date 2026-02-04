@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hey J 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins','Comic Sans MS',cursive;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 360px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #e11d48;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="card" id="p1">
+  <h1>Hey J 👋</h1>
+  <p>I made something just for you 😌</p>
+  <button onclick="start(1,2)">Continue 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="p2">
+  <p>
+    I know you don’t believe in these days 😏<br><br>
+    but I do…<br>
+    so I had to ask 😂❤️
+  </p>
+  <button onclick="next(2,3)">Okay 😌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="p3">
+  <p>
+    Jay, you make my normal days special,<br>
+    my smiles bigger,<br>
+    and my heart happier 💖
+  </p>
+  <button onclick="next(3,4)">One last thing 🥺</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="p4">
+  <h2>Will you be my Valentine? 🌹</h2>
+  <button onclick="next(4,5)">YES 😍</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="p5">
+  <h1>YAYYYY 🎉💖</h1>
+  <p>
+    You’re my Valentine now 😍<br><br>
+    And you owe me:<br>
+    🤗 hugs<br>
+    💋 kisses<br>
+    🍫 chocolates
+  </p>
+</div>
+
+<script>
+let musicStarted = false;
+
+function start(a,b){
+  if(!musicStarted){
+    const m = document.getElementById("bgMusic");
+    m.volume = 0.6;
+    m.play();
+    musicStarted = true;
+  }
+  next(a,b);
+}
+
+function next(a,b){
+  document.getElementById("p"+a).classList.add("hidden");
+  document.getElementById("p"+b).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>

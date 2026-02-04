@@ -1,0 +1,13 @@
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", function () {
+  const m = document.getElementById("bgMusic");
+  if (m.paused) {
+    m.volume = 0.6;
+    m.play();
+  }
+}, { once: true });
+</script>
